@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>いまさら聞けない 企業説明会に行くべき理由</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --blue: #1268d3;
+      --blue-2: #43a2ff;
+      --orange: #ff8a24;
+      --orange-soft: #fff0df;
+      --ink: #14243a;
+      --muted: #5d6b7d;
+      --paper: #f5f7fa;
+      --line: #d9e1ea;
+      --green: #16a36a;
+      --red: #e25555;
+      --yellow: #ffd24c;
+      --stage-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #071426;
+      color: var(--ink);
+      font-family: "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    body { overscroll-behavior: none; }
+
+    button, a { font: inherit; }
+
+    button:focus-visible, a:focus-visible {
+      outline: 5px solid var(--yellow);
+      outline-offset: 4px;
+    }
+
+    .stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      margin-left: -960px;
+      margin-top: -540px;
+      overflow: hidden;
+      background: var(--paper);
+      transform: scale(var(--stage-scale));
+      transform-origin: center;
+      box-shadow: 0 30px 100px rgb(0 0 0 / .42);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow: hidden;
+      padding: 86px 108px 126px;
+      background:
+        radial-gradient(circle at 95% 4%, rgb(67 162 255 / .12), transparent 24%),
+        linear-gradient(135deg, #ffffff 0%, #f5f7fa 70%, #eef3f9 100%);
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      animation: enter .34s cubic-bezier(.22,.82,.34,1) both;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(var(--blue), var(--orange));
+    }
+
+    .chapter {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      width: max-content;
+      margin-bottom: 18px;
+      color: var(--blue);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .chapter::before {
+      content: "";
+      width: 42px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--orange);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h2 {
+      font-size: 66px;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      color: var(--navy);
+    }
+
+    .lead {
+      margin-top: 25px;
+      font-size: 35px;
+      line-height: 1.42;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .accent { color: var(--orange); }
+    .blue { color: var(--blue); }
+    .navy { color: var(--navy); }
+    .marker {
+      background: linear-gradient(transparent 60%, rgb(255 210 76 / .75) 60%);
+      padding: 0 .08em;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      width: max-content;
+      padding: 10px 20px;
+      border: 2px solid rgb(255 255 255 / .25);
+      border-radius: 999px;
+      background: rgb(255 255 255 / .10);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: #e6f1ff;
+      color: var(--blue);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .icon {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #e7f1ff;
+      color: var(--blue);
+      font-size: 37px;
+      font-weight: 900;
+    }
+
+    .big-icon {
+      display: grid;
+      place-items: center;
+      width: 290px;
+      height: 290px;
+      border-radius: 52px;
+      background: linear-gradient(145deg, #e7f2ff, #ffffff);
+      box-shadow: 0 24px 60px rgb(18 104 211 / .16);
+      font-size: 150px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .card {
+      border: 2px solid var(--line);
+      border-radius: 27px;
+      background: rgb(255 255 255 / .91);
+      box-shadow: 0 18px 44px rgb(12 32 58 / .08);
+    }
+
+    .message-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 102px;
+      margin-top: auto;
+      padding: 22px 34px;
+      border-radius: 24px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 34px;
+      line-height: 1.25;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 18px 44px rgb(11 31 58 / .20);
+    }
+
+    .message-bar.orange {
+      background: linear-gradient(115deg, #f57316, #ff9b38);
+    }
+
+    .teacher-note {
+      position: absolute;
+      left: 108px;
+      bottom: 66px;
+      max-width: 1240px;
+      color: #667588;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .teacher-note::before {
+      content: "TALK";
+      margin-right: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #dfe6ef;
+      color: #526174;
+      font-size: 16px;
+      letter-spacing: .08em;
+    }
+
+    /* cover */
+    .cover {
+      padding: 86px 108px 108px;
+      background:
+        radial-gradient(circle at 82% 28%, rgb(67 162 255 / .40), transparent 27%),
+        linear-gradient(125deg, #071a33 0%, #0b2f60 55%, #1268d3 100%);
+      color: #fff;
+    }
+
+    .cover::before {
+      width: 21px;
+      background: var(--orange);
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      height: 100%;
+      gap: 70px;
+    }
+
+    .cover h1 {
+      margin-top: 32px;
+      color: #fff;
+      font-size: 91px;
+      line-height: 1.07;
+      letter-spacing: -.05em;
+    }
+
+    .cover h1 .small-line {
+      display: block;
+      margin-bottom: 8px;
+      color: #9dcaff;
+      font-size: 49px;
+      letter-spacing: .02em;
+    }
+
+    .cover-sub {
+      margin-top: 34px;
+      font-size: 34px;
+      line-height: 1.35;
+      font-weight: 800;
+      color: #dcecff;
+    }
+
+    .cover-sub strong { color: #ffb35f; }
+
+    .cover-audience {
+      margin-top: 40px;
+      font-size: 25px;
+      color: #b7d7fb;
+      font-weight: 700;
+    }
+
+    .intel-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 650px;
+    }
+
+    .intel-ring {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border: 2px dashed rgb(255 255 255 / .32);
+      border-radius: 50%;
+      animation: rotate 24s linear infinite;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    .building {
+      position: relative;
+      width: 260px;
+      height: 340px;
+      border: 10px solid #fff;
+      border-radius: 20px 20px 8px 8px;
+      background: rgb(255 255 255 / .12);
+      box-shadow: 26px 26px 0 rgb(255 138 36 / .95);
+    }
+
+    .building::before {
+      content: "";
+      position: absolute;
+      inset: 38px 34px 76px;
+      background:
+        repeating-linear-gradient(90deg, #8cc7ff 0 30px, transparent 30px 57px),
+        repeating-linear-gradient(#8cc7ff 0 27px, transparent 27px 58px);
+    }
+
+    .building::after {
+      content: "";
+      position: absolute;
+      left: 86px;
+      bottom: 0;
+      width: 72px;
+      height: 72px;
+      background: #fff;
+    }
+
+    .radar-chip {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 19px;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 18px 35px rgb(0 0 0 / .20);
+    }
+
+    .radar-chip.one { top: 88px; right: 0; }
+    .radar-chip.two { bottom: 95px; left: 5px; }
+    .radar-chip.three { bottom: 42px; right: 10px; }
+
+    /* slide 2 */
+    .bad-habits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 52px;
+    }
+
+    .habit {
+      min-height: 300px;
+      padding: 34px 26px;
+      border: 2px solid #dfe5ed;
+      border-radius: 26px;
+      background: #fff;
+      text-align: center;
+      box-shadow: 0 14px 30px rgb(18 41 70 / .07);
+    }
+
+    .habit .face {
+      display: grid;
+      place-items: center;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 26px;
+      border-radius: 50%;
+      background: #edf1f5;
+      font-size: 51px;
+      filter: grayscale(.8);
+    }
+
+    .habit p {
+      font-size: 30px;
+      line-height: 1.35;
+      font-weight: 900;
+      color: #435169;
+    }
+
+    .waste {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 34px;
+      padding: 23px 36px;
+      border-left: 12px solid var(--orange);
+      border-radius: 16px;
+      background: var(--orange-soft);
+      color: var(--navy);
+      font-size: 41px;
+      font-weight: 1000;
+    }
+
+    /* video */
+    .video-layout {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 32px;
+      margin-top: 30px;
+      min-height: 560px;
+    }
+
+    .video-frame {
+      position: relative;
+      overflow: hidden;
+      border: 8px solid var(--navy);
+      border-radius: 24px;
+      background: #000;
+      box-shadow: 0 22px 48px rgb(10 31 57 / .20);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-side {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+
+    .source-card {
+      padding: 27px 28px;
+    }
+
+    .source-card h3 {
+      font-size: 29px;
+      line-height: 1.38;
+      color: var(--navy);
+    }
+
+    .source-card p {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 21px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .watch-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 68px;
+      border-radius: 16px;
+      background: #e62222;
+      color: #fff;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .video-points {
+      flex: 1;
+      padding: 22px 26px;
+      border-color: #bcd8fb;
+      background: #f1f7ff;
+    }
+
+    .video-points h3 {
+      color: var(--blue);
+      font-size: 25px;
+    }
+
+    .video-points ul {
+      margin: 15px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .video-points li {
+      position: relative;
+      margin: 12px 0;
+      padding-left: 31px;
+      font-size: 23px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .video-points li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+    }
+
+    /* reason 1 */
+    .human-view {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 50px;
+      flex: 1;
+      margin-top: 30px;
+    }
+
+    .point-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .point-pill {
+      display: flex;
+      align-items: center;
+      min-height: 95px;
+      padding: 18px 24px;
+      border: 2px solid #d8e3f1;
+      border-radius: 20px;
+      background: #fff;
+      font-size: 27px;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgb(11 31 58 / .06);
+    }
+
+    .point-pill::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 14px;
+      height: 14px;
+      margin-right: 16px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .text-to-human {
+      display: grid;
+      grid-template-columns: 1fr 95px 1fr;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .source-block {
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+      border: 3px solid #dce3eb;
+      border-radius: 28px;
+      background: #fff;
+      color: #798697;
+      font-size: 105px;
+      text-align: center;
+    }
+
+    .source-block strong {
+      display: block;
+      margin-top: 12px;
+      font-size: 28px;
+      color: #596779;
+    }
+
+    .source-block.real {
+      border-color: #8cc5ff;
+      background: #edf6ff;
+      color: var(--blue);
+    }
+
+    .arrow {
+      color: var(--orange);
+      font-size: 68px;
+      font-weight: 1000;
+      text-align: center;
+    }
+
+    /* before after */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 100px 1fr;
+      align-items: stretch;
+      gap: 25px;
+      flex: 1;
+      margin-top: 40px;
+    }
+
+    .compare-card {
+      position: relative;
+      padding: 38px 38px 32px;
+      border: 3px solid #e5e9ef;
+      border-radius: 28px;
+      background: #fff;
+    }
+
+    .compare-card.before { border-top: 14px solid #aeb8c6; }
+    .compare-card.after {
+      border-top: 14px solid var(--blue);
+      box-shadow: 0 20px 45px rgb(18 104 211 / .13);
+    }
+
+    .compare-label {
+      display: inline-flex;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #e8edf2;
+      color: #5b6879;
+      font-size: 24px;
+      font-weight: 1000;
+    }
+
+    .after .compare-label {
+      background: #e5f1ff;
+      color: var(--blue);
+    }
+
+    .quote {
+      margin-top: 28px;
+      font-size: 34px;
+      line-height: 1.42;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .quote + .quote { margin-top: 15px; }
+
+    .quote.weak {
+      color: #6c7888;
+      text-decoration: line-through;
+      text-decoration-thickness: 3px;
+      text-decoration-color: rgb(226 85 85 / .6);
+    }
+
+    .why-strong {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: #edf6ff;
+      color: var(--blue);
+      font-size: 25px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .comparison .arrow {
+      display: grid;
+      place-items: center;
+    }
+
+    /* interview */
+    .interview-layout {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      align-items: center;
+      gap: 50px;
+      flex: 1;
+      margin-top: 26px;
+    }
+
+    .interviewer {
+      position: relative;
+      min-height: 590px;
+      border-radius: 35px;
+      background: linear-gradient(160deg, #0b315f, #0b1f3a);
+      overflow: hidden;
+    }
+
+    .interviewer .person {
+      position: absolute;
+      left: 50%;
+      bottom: -35px;
+      transform: translateX(-50%);
+      font-size: 315px;
+      filter: saturate(.7);
+    }
+
+    .interviewer .mini-note {
+      position: absolute;
+      left: 35px;
+      right: 35px;
+      top: 34px;
+      padding: 19px 22px;
+      border-radius: 17px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 28px;
+      line-height: 1.3;
+      font-weight: 900;
+      z-index: 2;
+    }
+
+    .question-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question {
+      display: flex;
+      align-items: center;
+      min-height: 89px;
+      padding: 16px 25px;
+      border: 2px solid #d9e4f1;
+      border-radius: 19px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 10px 22px rgb(13 43 76 / .06);
+    }
+
+    .question b {
+      display: grid;
+      place-items: center;
+      flex: 0 0 48px;
+      height: 48px;
+      margin-right: 18px;
+      border-radius: 14px;
+      background: var(--orange-soft);
+      color: var(--orange);
+    }
+
+    /* mismatch */
+    .choice-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+      flex: 1;
+      margin-top: 35px;
+    }
+
+    .goal-card {
+      padding: 36px;
+      border: 3px solid #dfe5ec;
+      border-radius: 28px;
+      background: #fff;
+    }
+
+    .goal-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      color: var(--navy);
+      font-size: 35px;
+    }
+
+    .goal-card h3 .num {
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #edf1f5;
+      color: #647184;
+      font-size: 29px;
+    }
+
+    .goal-card.important {
+      border-color: #7bbcff;
+      background: #f1f8ff;
+      box-shadow: 0 18px 38px rgb(18 104 211 / .12);
+    }
+
+    .goal-card.important h3 .num {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .goal-card p {
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 29px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .check-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 24px;
+    }
+
+    .check-cloud span {
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: #fff;
+      border: 2px solid #c7dbf2;
+      color: #28496e;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    /* preparation checklist */
+    .checklist-layout {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 46px;
+      flex: 1;
+      margin-top: 28px;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+      align-content: start;
+    }
+
+    .check-row {
+      position: relative;
+      min-height: 92px;
+      padding: 19px 20px 18px 78px;
+      border: 2px solid #d9e4ef;
+      border-radius: 19px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 25px;
+      line-height: 1.3;
+      font-weight: 900;
+    }
+
+    .check-row::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 24px;
+      width: 34px;
+      height: 34px;
+      border: 4px solid var(--blue);
+      border-radius: 8px;
+    }
+
+    .check-row::after {
+      content: "✓";
+      position: absolute;
+      left: 29px;
+      top: 13px;
+      color: var(--orange);
+      font-size: 44px;
+      font-weight: 1000;
+      transform: rotate(-8deg);
+    }
+
+    .prep-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+      padding: 36px;
+      border-radius: 32px;
+      background: linear-gradient(155deg, #0d3564, #0b1f3a);
+      color: #fff;
+      text-align: center;
+    }
+
+    .prep-visual .meter {
+      position: relative;
+      width: 270px;
+      height: 135px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .prep-visual .meter::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 270px;
+      height: 270px;
+      border: 42px solid rgb(255 255 255 / .15);
+      border-bottom-color: var(--orange);
+      border-right-color: var(--orange);
+      border-radius: 50%;
+      transform: rotate(45deg);
+    }
+
+    .prep-visual strong {
+      font-size: 37px;
+      line-height: 1.25;
+    }
+
+    .prep-visual p {
+      margin-top: 17px;
+      color: #bcd8f7;
+      font-size: 24px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    /* good questions */
+    .question-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 22px;
+      flex: 1;
+      margin-top: 30px;
+    }
+
+    .q-card {
+      position: relative;
+      padding: 25px 28px 22px 96px;
+      border: 2px solid #d8e3ef;
+      border-radius: 23px;
+      background: #fff;
+      box-shadow: 0 12px 26px rgb(11 31 58 / .06);
+    }
+
+    .q-card .q-icon {
+      position: absolute;
+      left: 24px;
+      top: 25px;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: #e7f2ff;
+      color: var(--blue);
+      font-size: 27px;
+    }
+
+    .q-card h3 {
+      color: var(--blue);
+      font-size: 26px;
+    }
+
+    .q-card ul {
+      margin: 10px 0 0;
+      padding-left: 1.15em;
+      color: var(--navy);
+      font-size: 25px;
+      line-height: 1.37;
+      font-weight: 800;
+    }
+
+    .q-card li + li { margin-top: 6px; }
+
+    .warning-line {
+      margin-top: 20px;
+      padding: 16px 25px;
+      border-radius: 15px;
+      background: #fff0e5;
+      color: #9a4610;
+      font-size: 27px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    /* after */
+    .after-flow {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 14px;
+      align-items: stretch;
+      flex: 1;
+      margin-top: 44px;
+    }
+
+    .step {
+      position: relative;
+      min-width: 0;
+      padding: 31px 18px 22px;
+      border: 2px solid #dce4ed;
+      border-radius: 22px;
+      background: #fff;
+      text-align: center;
+      box-shadow: 0 13px 28px rgb(11 31 58 / .07);
+    }
+
+    .step::after {
+      content: "›";
+      position: absolute;
+      right: -17px;
+      top: 44%;
+      z-index: 2;
+      color: var(--orange);
+      font-size: 48px;
+      font-weight: 1000;
+    }
+
+    .step:last-child::after { content: none; }
+
+    .step-num {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 27px;
+      font-weight: 1000;
+    }
+
+    .step:nth-child(5) .step-num,
+    .step:nth-child(6) .step-num,
+    .step:nth-child(7) .step-num { background: var(--orange); }
+
+    .step strong {
+      font-size: 25px;
+      line-height: 1.35;
+      color: var(--navy);
+    }
+
+    .step small {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    /* worksheet */
+    .worksheet {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 22px;
+      flex: 1;
+      margin-top: 30px;
+      padding: 28px;
+      border: 3px solid #b9c8da;
+      border-radius: 26px;
+      background:
+        linear-gradient(#fff, #fff) padding-box,
+        repeating-linear-gradient(0deg, transparent 0 34px, #e9eef4 34px 36px);
+      box-shadow: 0 17px 35px rgb(11 31 58 / .08);
+    }
+
+    .work-box {
+      position: relative;
+      padding: 26px 26px 20px 88px;
+      border: 2px dashed #b8c5d4;
+      border-radius: 20px;
+      background: rgb(247 249 252 / .82);
+    }
+
+    .work-num {
+      position: absolute;
+      left: 24px;
+      top: 23px;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 25px;
+      font-weight: 1000;
+    }
+
+    .work-box h3 {
+      color: var(--navy);
+      font-size: 27px;
+      line-height: 1.35;
+    }
+
+    .writing-lines {
+      height: 72px;
+      margin-top: 13px;
+      background: repeating-linear-gradient(transparent 0 31px, #bfcbd8 31px 33px);
+    }
+
+    .work-time {
+      position: absolute;
+      right: 108px;
+      top: 90px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--orange);
+      font-size: 27px;
+      font-weight: 1000;
+    }
+
+    /* summary */
+    .summary {
+      background:
+        radial-gradient(circle at 85% 20%, rgb(67 162 255 / .25), transparent 27%),
+        linear-gradient(130deg, #081b34, #0c376d 65%, #1268d3);
+      color: #fff;
+    }
+
+    .summary::before { background: var(--orange); }
+    .summary .chapter { color: #91c7ff; }
+    .summary h2 { color: #fff; font-size: 61px; }
+
+    .takeaways {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-top: 48px;
+    }
+
+    .takeaway {
+      min-height: 220px;
+      padding: 29px 20px;
+      border: 2px solid rgb(255 255 255 / .17);
+      border-radius: 23px;
+      background: rgb(255 255 255 / .10);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .takeaway span {
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 21px;
+      border-radius: 18px;
+      background: rgb(255 255 255 / .14);
+      font-size: 36px;
+    }
+
+    .takeaway strong {
+      font-size: 27px;
+      line-height: 1.35;
+    }
+
+    .final-line {
+      margin-top: auto;
+      padding: 31px 42px;
+      border-radius: 25px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 46px;
+      line-height: 1.2;
+      font-weight: 1000;
+      text-align: center;
+      box-shadow: 0 22px 50px rgb(0 0 0 / .20);
+    }
+
+    .final-line em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    /* controls */
+    .controls {
+      position: absolute;
+      right: 34px;
+      bottom: 25px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid rgb(255 255 255 / .24);
+      border-radius: 18px;
+      background: rgb(7 20 38 / .87);
+      color: #fff;
+      box-shadow: 0 12px 30px rgb(0 0 0 / .18);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border: 0;
+      border-radius: 13px;
+      background: rgb(255 255 255 / .12);
+      color: #fff;
+      cursor: pointer;
+      font-size: 26px;
+      font-weight: 1000;
+      transition: background .18s, transform .18s;
+    }
+
+    .nav-btn:hover {
+      background: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .counter {
+      min-width: 112px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 31;
+      height: 8px;
+      background: rgb(255 255 255 / .18);
+    }
+
+    .progress > span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-2), var(--orange));
+      transition: width .28s ease;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="企業説明会に行くべき理由 授業スライド">
+
+    <section class="slide cover active" aria-labelledby="s1-title">
+      <div class="cover-grid">
+        <div>
+          <div class="eyebrow">CAREER DESIGN / 20 MIN.</div>
+          <h1 id="s1-title">
+            <span class="small-line">いまさら聞けない</span>
+            企業説明会に<br>行くべき理由
+          </h1>
+          <p class="cover-sub">「聞くだけのイベント」ではなく、<br><strong>内定に近づく情報戦</strong></p>
+          <p class="cover-audience">専門学校4年生・就職活動中の学生向け</p>
+        </div>
+        <div class="intel-visual" aria-hidden="true">
+          <div class="intel-ring"></div>
+          <div class="building"></div>
+          <div class="radar-chip one">🔍 会社のリアル</div>
+          <div class="radar-chip two">📝 志望動機</div>
+          <div class="radar-chip three">🎯 面接対策</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="s2-title">
+      <div class="chapter">INTRO / 2 MIN.</div>
+      <h2 id="s2-title">企業説明会、<span class="accent">なんとなく</span>参加していませんか？</h2>
+      <div class="bad-habits">
+        <div class="habit"><div class="face">😶</div><p>とりあえず<br>参加する</p></div>
+        <div class="habit"><div class="face">👂</div><p>会社の話を<br>聞くだけ</p></div>
+        <div class="habit"><div class="face">🙌</div><p>メモを取らず<br>終わる</p></div>
+        <div class="habit"><div class="face">😌</div><p>参加しただけで<br>就活した気になる</p></div>
+      </div>
+      <div class="waste"><span>その1〜2時間、使い方で価値が変わります。</span><strong>かなり、もったいない。</strong></div>
+      <aside class="teacher-note">挙手で確認：「1つでも心当たりがある人？」責めずに、今日から変えられる話だと伝える。</aside>
+    </section>
+
+    <section class="slide" aria-labelledby="s3-title">
+      <div class="chapter">VIDEO / 3–5 MIN.</div>
+      <h2 id="s3-title">まずは動画で確認</h2>
+      <div class="video-layout">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/BSPojf1DUew?start=91&rel=0"
+            title="【27卒】企業説明会に行くべき理由が深すぎた…"
+            loading="eager"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <div class="video-side">
+          <div class="source-card card">
+            <h3>【27卒】「実は就職後にも役立ちます」企業説明会に行くべき理由が深すぎた…</h3>
+            <p>出典：しゅんダイアリー就活チャンネル<br>授業では 1:31〜4:14、または要点紹介を想定</p>
+          </div>
+          <a class="watch-link" href="https://youtu.be/BSPojf1DUew" target="_blank" rel="noopener">▶ YouTubeで開く</a>
+          <div class="video-points card">
+            <h3>動画から確認できたポイント</h3>
+            <ul>
+              <li>受け身で聞くと、得られるものが減る</li>
+              <li>「合わない理由」も次の企業選びの基準になる</li>
+              <li>新卒説明会は、業界を広く知る貴重な機会</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="teacher-note">動画は自動字幕と画面を確認し、要点を授業用に要約。時間に応じてリンク先で全編（9:54）を視聴してもよい。</aside>
+    </section>
+
+    <section class="slide" aria-labelledby="s4-title">
+      <div class="chapter">REASON 01 / INFORMATION</div>
+      <h2 id="s4-title">理由① 会社の<span class="accent">「リアル」</span>が見える</h2>
+      <p class="lead">企業サイトや求人票は入口。説明会では、働く人の言葉から情報の解像度を上げる。</p>
+      <div class="human-view">
+        <div class="point-list">
+          <div class="point-pill">社員の話し方</div>
+          <div class="point-pill">会社の雰囲気</div>
+          <div class="point-pill">活躍している人</div>
+          <div class="point-pill">仕事内容の具体性</div>
+          <div class="point-pill">求める人物像</div>
+          <div class="point-pill">入社後の働き方</div>
+        </div>
+        <div class="text-to-human" aria-label="文字情報から人の情報へ">
+          <div class="source-block">📄<strong>文字だけ</strong></div>
+          <div class="arrow">→</div>
+          <div class="source-block real">🧑‍💼<strong>人から見る</strong></div>
+        </div>
+      </div>
+      <div class="message-bar">説明会は、会社を「文字」ではなく <span class="accent">「人」</span> で見る場。</div>
+    </section>
+
+    <section class="slide" aria-labelledby="s5-title">
+      <div class="chapter">REASON 02 / MOTIVATION</div>
+      <h2 id="s5-title">理由② 志望動機の<span class="accent">材料</span>が増える</h2>
+      <div class="comparison">
+        <div class="compare-card before">
+          <span class="compare-label">BEFORE｜弱い志望動機</span>
+          <p class="quote weak">「ゲームが好きだから」</p>
+          <p class="quote weak">「作品に魅力を感じたから」</p>
+          <p class="quote weak">「成長できそうだから」</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="compare-card after">
+          <span class="compare-label">AFTER｜根拠のある志望動機</span>
+          <p class="quote">「説明会で<span class="blue">〇〇</span>と聞き、<span class="blue">△△</span>の姿勢に共感しました」</p>
+          <p class="quote">「社員の方の<span class="blue">□□</span>という考えから、働くイメージが具体化しました」</p>
+          <div class="why-strong">企業固有の情報 ＋ 自分の経験 ＝ 説得力</div>
+        </div>
+      </div>
+      <div class="message-bar orange">説明会で得た情報は、<strong>ES・面接で使える。</strong></div>
+      <aside class="teacher-note">「好き」は入口。説明会の具体情報と、自分の作品制作・チーム経験を接続すると強くなる。</aside>
+    </section>
+
+    <section class="slide" aria-labelledby="s6-title">
+      <div class="chapter">REASON 03 / INTERVIEW</div>
+      <h2 id="s6-title">理由③ 面接で<span class="accent">話せること</span>が増える</h2>
+      <div class="interview-layout">
+        <div class="interviewer">
+          <div class="mini-note">説明会で集めた「具体」が<br>面接の答えになる。</div>
+          <div class="person" aria-hidden="true">🧑‍💼</div>
+        </div>
+        <div class="question-stack">
+          <div class="question"><b>Q</b>なぜ当社を志望しましたか？</div>
+          <div class="question"><b>Q</b>説明会で印象に残ったことは？</div>
+          <div class="question"><b>Q</b>入社後にどんな仕事をしたいですか？</div>
+          <div class="question"><b>Q</b>当社をどこまで理解していますか？</div>
+          <div class="question"><b>Q</b>他社と比べ、どこに魅力を感じましたか？</div>
+        </div>
+      </div>
+      <div class="message-bar">説明会参加は、すでに <span class="accent">面接準備</span> の一部。</div>
+    </section>
+
+    <section class="slide" aria-labelledby="s7-title">
+      <div class="chapter">REASON 04 / MATCHING</div>
+      <h2 id="s7-title">理由④ 入社後の<span class="accent">「こんなはずじゃなかった」</span>を減らす</h2>
+      <p class="lead">内定はゴールではない。入社後に続けられるか、自分に合うかまで考える。</p>
+      <div class="choice-layout">
+        <div class="goal-card">
+          <h3><span class="num">1</span>企業に選ばれる</h3>
+          <p>求める人物像を知り、選考で自分の強みを伝える。</p>
+          <div class="check-cloud">
+            <span>求める力</span><span>新人への期待</span><span>選考基準</span>
+          </div>
+        </div>
+        <div class="goal-card important">
+          <h3><span class="num">2</span>自分が企業を選ぶ</h3>
+          <p>仕事内容と働き方を知り、納得できる環境かを確かめる。</p>
+          <div class="check-cloud">
+            <span>仕事内容</span><span>評価</span><span>教育体制</span><span>雰囲気</span>
+            <span>繁忙期</span><span>キャリア</span>
+          </div>
+        </div>
+      </div>
+      <div class="message-bar">説明会は、企業に選ばれる場であり、<span class="accent">自分が企業を選ぶ場</span>でもある。</div>
+    </section>
+
+    <section class="slide" aria-labelledby="s8-title">
+      <div class="chapter">BEFORE / CHECKLIST</div>
+      <h2 id="s8-title">説明会に行く<span class="accent">前</span>にやること</h2>
+      <div class="checklist-layout">
+        <div class="checklist">
+          <div class="check-row">企業サイトを一度見る</div>
+          <div class="check-row">事業内容をざっくり理解</div>
+          <div class="check-row">募集職種を確認</div>
+          <div class="check-row">作品との接点を考える</div>
+          <div class="check-row">質問を2〜3個用意</div>
+          <div class="check-row">メモの準備</div>
+          <div class="check-row">名前・カメラ・マイク・背景を確認</div>
+        </div>
+        <div class="prep-visual">
+          <div class="meter" aria-hidden="true"></div>
+          <strong>準備があるほど<br>情報が<span class="accent">自分ごと</span>になる</strong>
+          <p>何を知りたいか決めてから参加しよう。</p>
+        </div>
+      </div>
+      <div class="message-bar orange">準備ゼロで行くと、得られる情報もゼロに近くなる。</div>
+    </section>
+
+    <section class="slide" aria-labelledby="s9-title">
+      <div class="chapter">DURING / QUESTIONS</div>
+      <h2 id="s9-title">説明会で聞くとよい<span class="accent">質問</span></h2>
+      <div class="question-grid">
+        <div class="q-card">
+          <span class="q-icon">💼</span>
+          <h3>仕事内容</h3>
+          <ul><li>新人が最初に担当する業務は？</li><li>1日の仕事の流れは？</li></ul>
+        </div>
+        <div class="q-card">
+          <span class="q-icon">📈</span>
+          <h3>成長</h3>
+          <ul><li>入社後、どうスキルを身につける？</li><li>若手社員に期待することは？</li></ul>
+        </div>
+        <div class="q-card">
+          <span class="q-icon">🎨</span>
+          <h3>作品・ポートフォリオ</h3>
+          <ul><li>選考で重視する作品のポイントは？</li><li>ポートフォリオで見る点は？</li></ul>
+        </div>
+        <div class="q-card">
+          <span class="q-icon">🏢</span>
+          <h3>会社理解</h3>
+          <ul><li>活躍する人に共通する特徴は？</li><li>入社前に準備すべきことは？</li></ul>
+        </div>
+      </div>
+      <div class="warning-line">⚠ 「調べればすぐ分かる質問」だけで終わらない。社員だから話せる具体を聞く。</div>
+      <aside class="teacher-note">質問は評価されるためだけではなく、自分が判断するための情報収集。</aside>
+    </section>
+
+    <section class="slide" aria-labelledby="s10-title">
+      <div class="chapter">AFTER / ACTION</div>
+      <h2 id="s10-title">説明会は、<span class="accent">終わってから</span>が大事</h2>
+      <p class="lead">記憶が新しいうちに、聞いた情報を「応募準備」へ変える。</p>
+      <div class="after-flow">
+        <div class="step"><span class="step-num">1</span><strong>メモを<br>整理</strong><small>その日のうちに</small></div>
+        <div class="step"><span class="step-num">2</span><strong>印象的な<br>言葉を残す</strong><small>社員の表現を記録</small></div>
+        <div class="step"><span class="step-num">3</span><strong>合う点・<br>不安を書く</strong><small>違和感も材料</small></div>
+        <div class="step"><span class="step-num">4</span><strong>志望動機の<br>材料を抜く</strong><small>企業固有の情報</small></div>
+        <div class="step"><span class="step-num">5</span><strong>作品・ESを<br>修正</strong><small>求める力へ接続</small></div>
+        <div class="step"><span class="step-num">6</span><strong>早めに<br>応募</strong><small>熱があるうちに</small></div>
+        <div class="step"><span class="step-num">7</span><strong>先生に<br>相談</strong><small>迷いを言語化</small></div>
+      </div>
+      <div class="message-bar">「参加した」で終わらせず、<span class="accent">「応募準備」</span>に変える。</div>
+    </section>
+
+    <section class="slide" aria-labelledby="s11-title">
+      <div class="chapter">MINI WORK / 3–5 MIN.</div>
+      <h2 id="s11-title">今日のミニワーク</h2>
+      <div class="work-time">⏱ 3分で書く</div>
+      <div class="worksheet">
+        <div class="work-box">
+          <span class="work-num">1</span>
+          <h3>次に参加したい企業説明会を1つ</h3>
+          <div class="writing-lines"></div>
+        </div>
+        <div class="work-box">
+          <span class="work-num">2</span>
+          <h3>事前に調べることを3つ</h3>
+          <div class="writing-lines"></div>
+        </div>
+        <div class="work-box">
+          <span class="work-num">3</span>
+          <h3>説明会で聞きたい質問を2つ</h3>
+          <div class="writing-lines"></div>
+        </div>
+        <div class="work-box">
+          <span class="work-num">4</span>
+          <h3>ES・面接で使えそうな情報</h3>
+          <div class="writing-lines"></div>
+        </div>
+      </div>
+      <aside class="teacher-note">書けない欄があれば、それが次に調べること。1人だけ質問例を共有してもらう。</aside>
+    </section>
+
+    <section class="slide summary" aria-labelledby="s12-title">
+      <div class="chapter">SUMMARY</div>
+      <h2 id="s12-title">企業説明会は、内定に近づくための<span class="accent">情報収集</span></h2>
+      <div class="takeaways">
+        <div class="takeaway"><span>🔍</span><strong>企業のリアルが<br>分かる</strong></div>
+        <div class="takeaway"><span>📝</span><strong>志望動機が<br>具体的になる</strong></div>
+        <div class="takeaway"><span>🎤</span><strong>面接対策に<br>なる</strong></div>
+        <div class="takeaway"><span>🤝</span><strong>ミスマッチを<br>防げる</strong></div>
+        <div class="takeaway"><span>🚀</span><strong>参加後の行動で<br>差がつく</strong></div>
+      </div>
+      <div class="final-line">説明会に行く人と、行かない人。<br>ここでもう、<em>差がつき始めています。</em></div>
+      <aside class="teacher-note" style="color:#a9c9ed">今日の行動：次の説明会を1社決め、質問を2つ用意する。</aside>
+    </section>
+
+    <div class="controls" aria-label="スライド操作">
+      <button class="nav-btn" id="prevBtn" type="button" aria-label="前のスライド">←</button>
+      <div class="counter" id="counter" aria-live="polite">1 / 12</div>
+      <button class="nav-btn" id="nextBtn" type="button" aria-label="次のスライド">→</button>
+      <button class="nav-btn" id="fullBtn" type="button" aria-label="全画面表示" title="全画面表示">⛶</button>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="sr-only" id="slideAnnouncer" aria-live="assertive"></div>
+  </main>
+
+  <script>
+    (() => {
+      const stage = document.getElementById('stage');
+      const slides = [...document.querySelectorAll('.slide')];
+      const counter = document.getElementById('counter');
+      const progressBar = document.getElementById('progressBar');
+      const announcer = document.getElementById('slideAnnouncer');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const fullBtn = document.getElementById('fullBtn');
+      let current = 0;
+      let touchStartX = null;
+
+      function fitStage() {
+        const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        document.documentElement.style.setProperty('--stage-scale', scale);
+      }
+
+      function showSlide(index, announce = true) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === current;
+          slide.classList.toggle('active', active);
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+        document.title = `${current + 1}/${slides.length}｜企業説明会に行くべき理由`;
+        if (announce) {
+          const heading = slides[current].querySelector('h1, h2');
+          announcer.textContent = `スライド${current + 1}、${heading ? heading.textContent.trim() : ''}`;
+        }
+      }
+
+      function next() { showSlide(current + 1); }
+      function prev() { showSlide(current - 1); }
+
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+
+      fullBtn.addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (error) {
+          console.warn('Fullscreen is not available:', error);
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        fullBtn.textContent = document.fullscreenElement ? '✕' : '⛶';
+        fullBtn.setAttribute('aria-label', document.fullscreenElement ? '全画面を終了' : '全画面表示');
+        setTimeout(fitStage, 50);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        const tag = event.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') {
+          event.preventDefault();
+          next();
+        } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+          event.preventDefault();
+          prev();
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          showSlide(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          showSlide(slides.length - 1);
+        } else if (event.key.toLowerCase() === 'f') {
+          event.preventDefault();
+          fullBtn.click();
+        }
+      });
+
+      stage.addEventListener('touchstart', (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (event) => {
+        if (touchStartX === null) return;
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(delta) > 60) delta < 0 ? next() : prev();
+        touchStartX = null;
+      }, { passive: true });
+
+      window.addEventListener('resize', fitStage);
+      fitStage();
+      showSlide(0, false);
+    })();
+  </script>
+</body>
+</html>
